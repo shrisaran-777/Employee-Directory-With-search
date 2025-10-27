@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Directory</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #cba6ff, #ffffff);
+      margin: 0;
+      padding: 0;
+      color: #333;
+      min-height: 200vh;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background: #7a1fa2;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .search-box {
+      text-align: center;
+      margin: 25px 0;
+    }
+
+    input, select {
+      padding: 10px;
+      margin: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background: #fff;
+      width: 250px;
+      max-width: 90%;
+    }
+
+    table {
+      width: 90%;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th {
+      background: #7a1fa2;
+      color: white;
+      font-size: 16px;
+    }
+
+    tr:hover {
+      background-color: #f3e5f5;
+      cursor: pointer;
+    }
+
+    .details {
+      display: none;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 85%;
+      margin: 40px auto;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .close-btn {
+      background: #7a1fa2;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      float: right;
+    }
+
+    .close-btn:hover {
+      background: #4a0072;
+    }
+
+    .about {
+      width: 85%;
+      margin: 60px auto;
+      background: rgba(245, 235, 255, 0.9);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .about h2 {
+      color: #7a1fa2;
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+
+    .about p {
+      color: #444;
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    footer {
+      background: #7a1fa2;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 14px;
+      margin-top: 40px;
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.2);
+    }
+
+    footer img {
+      width: 120px;
+      height: auto;
+      margin-top: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    footer img:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Employee Directory</h1>
+  </header>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search by name, role, or department...">
+    <select id="departmentFilter">
+      <option value="All">All Departments</option>
+      <option value="Computer Science">Computer Science</option>
+      <option value="Mathematics">Mathematics</option>
+      <option value="Physics">Physics</option>
+      <option value="Administration">Administration</option>
+      <option value="English">English</option>
+      <option value="Chemistry">Chemistry</option>
+    </select>
+  </div>
+
+  <table id="employeeTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Department</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Location</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="details" id="detailsBox">
+    <button class="close-btn" onclick="closeDetails()">Close</button>
+    <h3 id="detailName"></h3>
+    <p><b>Role:</b> <span id="detailRole"></span></p>
+    <p><b>Department:</b> <span id="detailDept"></span></p>
+    <p><b>Email:</b> <span id="detailEmail"></span></p>
+    <p><b>Phone:</b> <span id="detailPhone"></span></p>
+    <p><b>Location:</b> <span id="detailLoc"></span></p>
+  </div>
+
+  <!-- 🔽 About Us Section (Added at the Bottom) -->
+  <section class="about">
+    <h2>About Us</h2>
+    <p>
+      Welcome to our Employee Directory! We are a forward-thinking organization committed to academic and professional excellence.
+      Our goal is to foster innovation, collaboration, and continuous learning among our faculty and staff.
+      This directory serves as a central place to connect with our dedicated employees and learn more about their contributions.
+    </p>
+  </section>
+
+  <footer>
+    © 2025 Employee Directory | All Rights Reserved
+    <div>
+      <img src="company_logo.png" alt="Company Logo">
+    </div>
+  </footer>
+
+  <script>
+    const employees = [
+      { name: "Asha R.", role: "Professor", department: "Computer Science", email: "asha.r@example.com", phone: "+91-98765-43210", location: "Chennai" },
+      { name: "Kumar J.", role: "Assistant Professor", department: "Mathematics", email: "kumar.j@example.com", phone: "+91-91234-56789", location: "Madurai" },
+      { name: "Priya S.", role: "Lab Technician", department: "Physics", email: "priya.s@example.com", phone: "+91-99887-76655", location: "Coimbatore" },
+      { name: "Ravi T.", role: "HOD", department: "Computer Science", email: "ravi.t@example.com", phone: "+91-90000-11111", location: "Chennai" },
+      { name: "Meera N.", role: "Clerk", department: "Administration", email: "meera.n@example.com", phone: "+91-91111-22222", location: "Trichy" },
+      { name: "Geetha M.", role: "Assistant Professor", department: "English", email: "geetha.m@example.com", phone: "+91-92222-33333", location: "Madurai" },
+      { name: "Vikram S.", role: "Professor", department: "Mathematics", email: "vikram.s@example.com", phone: "+91-94444-55555", location: "Erode" },
+      { name: "Lakshmi V.", role: "System Admin", department: "Computer Science", email: "lakshmi.v@example.com", phone: "+91-98888-99999", location: "Trichy" },
+      { name: "Rohit A.", role: "Professor", department: "Chemistry", email: "rohit.a@example.com", phone: "+91-90001-12121", location: "Chennai" },
+      { name: "Keerthi P.", role: "Lecturer", department: "English", email: "keerthi.p@example.com", phone: "+91-95512-56565", location: "Madurai" }
+    ];
+
+    const tableBody = document.querySelector('#employeeTable tbody');
+    const searchInput = document.getElementById('searchInput');
+    const deptFilter = document.getElementById('departmentFilter');
+
+    function renderTable(data) {
+      tableBody.innerHTML = '';
+      data.forEach((emp) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${emp.name}</td>
+          <td>${emp.role}</td>
+          <td>${emp.department}</td>
+          <td>${emp.email}</td>
+          <td>${emp.phone}</td>
+          <td>${emp.location}</td>
+        `;
+        row.onclick = () => showDetails(emp);
+        tableBody.appendChild(row);
+      });
+    }
+
+    function filterData() {
+      const query = searchInput.value.toLowerCase();
+      const dept = deptFilter.value;
+      const filtered = employees.filter(emp => {
+        const matchesQuery =
+          emp.name.toLowerCase().includes(query) ||
+          emp.role.toLowerCase().includes(query) ||
+          emp.department.toLowerCase().includes(query);
+        const matchesDept = dept === 'All' || emp.department === dept;
+        return matchesQuery && matchesDept;
+      });
+      renderTable(filtered);
+    }
+
+    function showDetails(emp) {
+      document.getElementById('detailsBox').style.display = 'block';
+      document.getElementById('detailName').innerText = emp.name;
+      document.getElementById('detailRole').innerText = emp.role;
+      document.getElementById('detailDept').innerText = emp.department;
+      document.getElementById('detailEmail').innerText = emp.email;
+      document.getElementById('detailPhone').innerText = emp.phone;
+      document.getElementById('detailLoc').innerText = emp.location;
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function closeDetails() {
+      document.getElementById('detailsBox').style.display = 'none';
+    }
+
+    searchInput.addEventListener('input', filterData);
+    deptFilter.addEventListener('change', filterData);
+
+    renderTable(employees);
+  </script>
+</body>
+</html>
